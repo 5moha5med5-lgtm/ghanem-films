@@ -147,6 +147,27 @@ dialog::backdrop{background:#000d}
 .film-choices button[aria-pressed="true"]{background:var(--deep-red);border-color:var(--red)}
 .film-choices a{margin-inline-start:auto}
 @media(prefers-reduced-motion:reduce){.film-choices button,.film-choices a{transition:none}}
+
+/* Modern, responsive film viewer. Native video controls remain intact. */
+dialog#film{width:min(940px,calc(100% - 28px));max-height:calc(100dvh - 28px);padding:clamp(15px,2.3vw,28px);border:1px solid #ffffff24;border-radius:24px;background:#101012;color:#fff;box-shadow:0 24px 90px #000b;overflow:auto;overscroll-behavior:contain}
+dialog#film::backdrop{background:#000c;backdrop-filter:blur(5px)}
+.dialog-head{align-items:center;margin-bottom:18px;gap:12px}
+.dialog-head h2{font-family:Inter,"Segoe UI",system-ui,sans-serif;font-size:clamp(23px,3.7vw,38px);font-weight:650;letter-spacing:-.03em;line-height:1.1}
+.dialog-head p{font-size:11px;letter-spacing:.08em;color:#b7b7b7;margin-bottom:5px}
+.close{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#232326;border:1px solid #ffffff22;color:#fff;font-size:24px;flex:none}
+.close:hover,.close:focus-visible{background:#fff;color:#000;border-color:#fff}
+.film-switcher{grid-template-columns:42px minmax(0,1fr) 42px;gap:10px;margin:0 0 14px;padding:5px 8px;background:#19191c;border:1px solid #ffffff17;border-radius:999px}
+.film-step{width:42px;background:#242428;border-color:transparent;transition:background .18s,color .18s}
+.film-step:hover,.film-step:active,.film-step:focus-visible{background:#fff;color:#090909;border-color:#fff}
+.film-position-label{font-size:13px;font-weight:600;color:#e4e4e4}
+.film-stage{background:#070708;overflow:hidden;border-radius:17px;border:1px solid #ffffff14}
+.video-wrap,.film-external{border-radius:16px;overflow:hidden;background:#000}
+.film-choices{margin:17px 0 0;gap:8px;padding:0;align-items:center}
+.film-choices button,.film-choices a{background:#242427;border:1px solid #ffffff20;color:#ddd;font-family:Inter,"Segoe UI",system-ui,sans-serif;font-size:13px;font-weight:600;padding:9px 14px;min-height:44px}
+.film-choices button[aria-pressed="true"]{background:#fff;color:#101012;border-color:#fff}
+.film-choices a{color:#fff}
+.dialog-copy{font-size:14px;line-height:1.5;color:#c7c7c7;margin:15px 0 0}
+@media(max-width:620px){dialog#film{width:calc(100% - 16px);max-height:calc(100dvh - 16px);padding:12px;border-radius:20px}.dialog-head{margin-bottom:12px}.film-switcher{margin-bottom:10px}.film-stage,.video-wrap,.film-external{border-radius:12px}.film-choices{flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px;scrollbar-width:thin}.film-choices button,.film-choices a{white-space:nowrap;flex:none;margin-inline-start:0}.video-wrap.portrait{height:min(53dvh,640px)}}
 </style>
 </head>
 <body id="top">
