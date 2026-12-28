@@ -82,7 +82,7 @@ h2{font-size:clamp(45px,6.1vw,92px);line-height:.92;letter-spacing:-.073em;margi
 .contact-link svg{display:block;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 .contact-title{font-size:clamp(32px,4.3vw,60px);letter-spacing:-.055em;line-height:1.02}
 .contact-title span{color:var(--red)}
-.contact-statement{max-width:18ch;font-size:clamp(36px,6.8vw,98px);font-weight:900;letter-spacing:-.065em;line-height:1.04;margin:0 0 clamp(38px,6vw,90px)}
+.contact-statement{max-width:26ch;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;font-size:clamp(30px,5.1vw,66px);letter-spacing:-.035em;line-height:1.12;margin:0 0 clamp(28px,5vw,65px);color:var(--white)}
 .footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;min-height:68px;gap:18px;font-size:13px}
 dialog{width:min(780px,calc(100% - 28px));max-height:calc(100% - 28px);padding:clamp(14px,3vw,24px);background:var(--black);color:var(--white);border:1px solid var(--red)}
 dialog::backdrop{background:#000d}
@@ -232,6 +232,111 @@ dialog::backdrop{background:#000d}
 "use strict";
 const projects = [
   {
+    "id": "cracks-dec",
+    "category": "ads",
+    "title": "Crackz | From the Kitchen",
+    "duration": "0:16",
+    "description": "A short food commercial built around close-ups of chicken preparation and red lighting.",
+    "portrait": false
+  },
+  {
+    "id": "osama-mariam",
+    "category": "wedding",
+    "title": "Osama & Mariam",
+    "duration": "0:48",
+    "description": "A wedding film opening, from the first look in the garden to portraits of the couple.",
+    "portrait": false
+  },
+  {
+    "id": "wedding-story",
+    "category": "wedding",
+    "title": "Wedding Story",
+    "duration": "0:33",
+    "portrait": false,
+    "description": "A wedding film that moves from sunlit garden portraits to an evening portrait by the pool."
+  },
+  {
+    "id": "dawakom-collection",
+    "category": "ads",
+    "title": "Dawakom",
+    "files": [
+      {
+        "title": "Dawakom 1",
+        "videoId": "dawakom-1",
+        "duration": "0:36",
+        "portrait": true
+      },
+      {
+        "title": "Dawakom 2",
+        "videoId": "dawakom-2",
+        "duration": "0:23",
+        "portrait": true
+      },
+      {
+        "title": "Dawakom 3",
+        "videoId": "dawakom-3",
+        "duration": "0:28",
+        "portrait": true
+      },
+      {
+        "title": "Dawakom 4",
+        "videoId": "dawakom-4",
+        "duration": "0:31",
+        "portrait": true
+      },
+      {
+        "title": "Dawakom 5",
+        "videoId": "dawakom-5",
+        "duration": "0:36",
+        "portrait": true
+      },
+      {
+        "title": "Dawakom 6",
+        "videoId": "dawakom-6",
+        "duration": "0:27",
+        "portrait": true
+      }
+    ],
+    "cover": "media/dawakom-1.jpg"
+  },
+  {
+    "id": "instagram-Db_LsjNK4AI",
+    "category": "ads",
+    "title": "Crackz | Matrouh Campaign",
+    "instagram": "https://www.instagram.com/p/Db_LsjNK4AI/",
+    "cover": "https://scontent-hbe1-1.cdninstagram.com/v/t51.82787-15/766106702_17928981555384330_8666106395489095769_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=g0zSXWUstzQQ7kNvwE_haxV&_nc_oc=Adqe7MtjUGD5_Y8i4NzicLqvb8EYzLAB6NBHRIY-YJDO0CJPY4PRs3H3GT59sNQxTrk&_nc_zt=23&_nc_ht=scontent-hbe1-1.cdninstagram.com&_nc_gid=DLaCOmKhCpnr0Td25OglgA&_nc_ss=7b789&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQaYhddHj_MqXDWTlqXjt_TDmTDy4JWNlOP3AUQKL_IVng&oe=6B372624"
+  },
+  {
+    "id": "ziad-rodina-wedding-film",
+    "category": "wedding",
+    "title": "Ziad & Rodina | Wedding Film",
+    "duration": "0:28",
+    "portrait": false
+  },
+  {
+    "id": "mn-wedding-intro",
+    "category": "wedding",
+    "title": "M&N | Wedding Intro",
+    "duration": "0:35",
+    "portrait": false
+  },
+  {
+    "id": "real-estate-property-film",
+    "category": "real",
+    "title": "Real Estate | Property Film",
+    "duration": "1:16",
+    "portrait": true
+  },
+  {
+    "id": "hareer",
+    "category": "ads",
+    "title": "Hareer | Showroom Film",
+    "position": "43%",
+    "description": "A showroom commercial combining a presentation with views of the store and its displays.",
+    "duration": "0:46",
+    "portrait": true
+  },
+  {
     "id": "fashion-reel",
     "category": "fashion",
     "title": "Fashion in the Woods",
@@ -333,36 +438,6 @@ const projects = [
     "categoryOnly": true
   },
   {
-    "id": "cracks-dec",
-    "category": "ads",
-    "title": "Crackz | From the Kitchen",
-    "duration": "0:16",
-    "description": "A short food commercial built around close-ups of chicken preparation and red lighting.",
-    "portrait": false
-  },
-  {
-    "id": "osama-mariam",
-    "category": "wedding",
-    "title": "Osama & Mariam",
-    "duration": "0:48",
-    "description": "A wedding film opening, from the first look in the garden to portraits of the couple.",
-    "portrait": false
-  },
-  {
-    "id": "mn-wedding-intro",
-    "category": "wedding",
-    "title": "M&N | Wedding Intro",
-    "duration": "0:35",
-    "portrait": false
-  },
-  {
-    "id": "ziad-rodina-wedding-film",
-    "category": "wedding",
-    "title": "Ziad & Rodina | Wedding Film",
-    "duration": "0:28",
-    "portrait": false
-  },
-  {
     "id": "fashion-04",
     "category": "fashion",
     "title": "Fine Art Fashion",
@@ -397,14 +472,6 @@ const projects = [
     "description": "Wedding portraits filmed in a garden, with the couple framed against the setting sun.",
     "duration": "0:34",
     "portrait": false
-  },
-  {
-    "id": "wedding-story",
-    "category": "wedding",
-    "title": "Wedding Story",
-    "duration": "0:33",
-    "portrait": false,
-    "description": "A wedding film that moves from sunlit garden portraits to an evening portrait by the pool."
   },
   {
     "id": "a-and-a-intro",
@@ -457,50 +524,6 @@ const projects = [
     "cover": "media/vacation-promo.jpg"
   },
   {
-    "id": "dawakom-collection",
-    "category": "ads",
-    "title": "Dawakom",
-    "files": [
-      {
-        "title": "Dawakom 1",
-        "videoId": "dawakom-1",
-        "duration": "0:36",
-        "portrait": true
-      },
-      {
-        "title": "Dawakom 2",
-        "videoId": "dawakom-2",
-        "duration": "0:23",
-        "portrait": true
-      },
-      {
-        "title": "Dawakom 3",
-        "videoId": "dawakom-3",
-        "duration": "0:28",
-        "portrait": true
-      },
-      {
-        "title": "Dawakom 4",
-        "videoId": "dawakom-4",
-        "duration": "0:31",
-        "portrait": true
-      },
-      {
-        "title": "Dawakom 5",
-        "videoId": "dawakom-5",
-        "duration": "0:36",
-        "portrait": true
-      },
-      {
-        "title": "Dawakom 6",
-        "videoId": "dawakom-6",
-        "duration": "0:27",
-        "portrait": true
-      }
-    ],
-    "cover": "media/dawakom-1.jpg"
-  },
-  {
     "id": "instagram-C3S1pyvIGr7",
     "category": "wedding",
     "title": "Ereny | Bridal Film",
@@ -513,13 +536,6 @@ const projects = [
     "title": "A & SH",
     "instagram": "https://www.instagram.com/reel/DRKQzJljCD4/",
     "cover": "https://scontent-hbe1-2.cdninstagram.com/v/t51.82787-15/684967919_18424253971192631_1002869343133222525_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=cLfBhRBoNpwQ7kNvwGlN60U&_nc_oc=AdrIW-H4aKlw5_O-FyZjYfew2rlC2yb4Ptqtl7GKbc-z7OGPuNIWiR3P3joe7RmQOZA&_nc_zt=23&_nc_ht=scontent-hbe1-2.cdninstagram.com&_nc_gid=pj_dy7HwPRPlzAhyiVDLSg&_nc_ss=7b789&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQYAT3STDQSRKEINPFi1722WpvnZBlp-gInBHqi9u6XVWA&oe=6B371BEC"
-  },
-  {
-    "id": "instagram-Db_LsjNK4AI",
-    "category": "ads",
-    "title": "Crackz | Matrouh Campaign",
-    "instagram": "https://www.instagram.com/p/Db_LsjNK4AI/",
-    "cover": "https://scontent-hbe1-1.cdninstagram.com/v/t51.82787-15/766106702_17928981555384330_8666106395489095769_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=g0zSXWUstzQQ7kNvwE_haxV&_nc_oc=Adqe7MtjUGD5_Y8i4NzicLqvb8EYzLAB6NBHRIY-YJDO0CJPY4PRs3H3GT59sNQxTrk&_nc_zt=23&_nc_ht=scontent-hbe1-1.cdninstagram.com&_nc_gid=DLaCOmKhCpnr0Td25OglgA&_nc_ss=7b789&_nc_ct=FQQlBhUKLDwVChUOAAAA&oh=00_AQaYhddHj_MqXDWTlqXjt_TDmTDy4JWNlOP3AUQKL_IVng&oe=6B372624"
   },
   {
     "id": "instagram-DbOE8vUtJyI",
@@ -551,15 +567,6 @@ const projects = [
     "position": "44%",
     "description": "A short commercial following a Crackz delivery after dark.",
     "duration": "0:47",
-    "portrait": true
-  },
-  {
-    "id": "hareer",
-    "category": "ads",
-    "title": "Hareer | Showroom Film",
-    "position": "43%",
-    "description": "A showroom commercial combining a presentation with views of the store and its displays.",
-    "duration": "0:46",
     "portrait": true
   },
   {
@@ -644,13 +651,6 @@ const projects = [
     ],
     "instagram": "https://www.instagram.com/reel/C2h5GJRIeGE/",
     "countLabel": "3 films"
-  },
-  {
-    "id": "real-estate-property-film",
-    "category": "real",
-    "title": "Real Estate | Property Film",
-    "duration": "1:16",
-    "portrait": true
   }
 ].filter(project => !project.hidden);
 const contact = { phone: "01097553574", whatsapp: "01097553574", instagram: "ghanemfilms" };
@@ -846,7 +846,7 @@ dialog.addEventListener("close", () => {
   filmChoices.replaceChildren();
   projectQueue = [];
 });
-get("#featured").addEventListener("click", () => openFilm(projects[0],"all"));
+get("#featured").addEventListener("click", () => openFilm(projects.find(p=>p.id==="fashion-reel") || projects[0],"all"));
 
 const playMark = '<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5.5a.8.8 0 0 0-1.2.7v11.6a.8.8 0 0 0 1.2.7l9.5-5.8a.8.8 0 0 0 0-1.4z"/></svg></span>';
 const videoThumb = '<span class="thumb"><img alt="" decoding="async">' + playMark + '<span class="duration"></span></span>';
