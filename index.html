@@ -355,8 +355,9 @@ const projects = [
   },
   {
     "id": "wedding-story",
+    "posterVersion": "20261228-pool",
     "category": "wedding",
-    "title": "Wedding Story",
+    "title": "Mostafa & Raneen | Wedding Intro",
     "duration": "0:33",
     "portrait": false,
     "description": "A wedding film that moves from sunlit garden portraits to an evening portrait by the pool."
@@ -414,6 +415,7 @@ const projects = [
   },
   {
     "id": "ziad-rodina-wedding-film",
+    "posterVersion": "20261228-original",
     "category": "wedding",
     "title": "Ziad & Rodina | Wedding Film",
     "duration": "0:28",
@@ -421,6 +423,7 @@ const projects = [
   },
   {
     "id": "mn-wedding-intro",
+    "posterVersion": "20261228-walk",
     "category": "wedding",
     "title": "M&N | Wedding Intro",
     "duration": "0:35",
@@ -428,6 +431,7 @@ const projects = [
   },
   {
     "id": "real-estate-property-film",
+    "posterVersion": "20261228-aerial",
     "category": "real",
     "title": "Real Estate | Property Film",
     "duration": "1:16",
@@ -435,6 +439,7 @@ const projects = [
   },
   {
     "id": "hareer",
+    "posterVersion": "20261228-showroom",
     "category": "ads",
     "title": "Harir | Showroom Film",
     "position": "43%",
@@ -659,6 +664,7 @@ const projects = [
   },
   {
     "id": "meza-jun",
+    "posterVersion": "20261228-site",
     "category": "real",
     "title": "Meza | Site Progress",
     "position": "45%",
@@ -734,7 +740,7 @@ const projects = [
     "id": "a-and-m",
     "category": "wedding",
     "title": "A & M",
-    "cover": "media/a-and-m/promo.jpg",
+    "cover": "media/a-and-m/promo.jpg?v=hotel2",
     "files": [
       {
         "title": "Promo",
@@ -885,7 +891,7 @@ function showFilm(play) {
   video.playsInline = true;
   video.preload = "metadata";
   video.src = "media/" + id + ".mp4";
-  video.poster = "media/" + id + ".jpg";
+  video.poster = id === "a-and-m/promo" ? project.cover : "media/" + id + ".jpg" + (id === project.id && project.posterVersion ? "?v=" + encodeURIComponent(project.posterVersion) : "");
   player.append(video);
   if (play) video.play().catch(() => { /* Native controls remain available. */ });
 }
@@ -1037,7 +1043,7 @@ function renderProjects(filter) {
       card.setAttribute("aria-label", "Watch " + project.title);
       const image = card.querySelector("img");
       image.loading = grid.childElementCount < 3 ? "eager" : "lazy";
-      image.src = "media/" + project.id + ".jpg";
+      image.src = "media/" + project.id + ".jpg" + (project.posterVersion ? "?v=" + encodeURIComponent(project.posterVersion) : "");
       if (project.position) image.style.setProperty("--position",project.position);
       card.querySelector(".duration").textContent = project.duration;
       card.addEventListener("click", () => openFilm(project));
