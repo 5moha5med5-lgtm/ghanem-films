@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://api.github.com; img-src 'self' blob: data:; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Ghanem Films | Admin</title>
+<style>
+:root{color-scheme:dark;--red:#ed2224;--border:#292929;--muted:#aaa;--panel:#111}
+*{box-sizing:border-box}body{margin:0;background:#070707;color:#fff;font:15px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif}
+header{border-bottom:1px solid #252525;padding:19px 22px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-size:clamp(19px,4vw,27px);font-weight:900;letter-spacing:-.06em;direction:ltr}.brand span{color:var(--red)}
+a{color:inherit}.nav{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.nav a{font-size:13px;color:#ddd;text-decoration:none}
+main{max-width:1120px;margin:auto;padding:26px 18px 100px}h1{margin:0 0 8px;font-size:clamp(27px,6vw,44px);letter-spacing:-.04em}
+h2{font-size:21px;margin:0 0 9px}.muted{color:var(--muted);font-size:14px}.panel{background:var(--panel);padding:clamp(15px,4vw,24px);border:1px solid var(--border);border-radius:18px;margin-top:18px}
+label{display:block;font-size:13px;color:#ccc;margin:8px 0 3px}input,textarea,select{width:100%;border:1px solid #363636;background:#181818;color:white;border-radius:8px;padding:10px 11px;font:inherit;min-height:43px}textarea{resize:vertical;min-height:68px}input[type=checkbox]{width:18px;min-height:auto;accent-color:var(--red);margin:0}
+button{font:inherit;font-weight:650;color:white;background:#242424;border:1px solid #3d3d3d;min-height:44px;padding:9px 15px;border-radius:9px;cursor:pointer}button:hover{border-color:white}button:disabled{opacity:.4;cursor:default}button.primary{background:var(--red);border-color:var(--red)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.line{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.line>*{flex:0 0 auto}.line input[type=search]{flex:1;min-width:125px}.line select{width:auto;max-width:100%}.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}.intro{max-width:650px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}.stat{background:#141414;border:1px solid #262626;border-radius:12px;padding:15px}.stat strong{display:block;font-size:27px;line-height:1.1}.stat span{font-size:13px;color:#bbb}
+.cards{display:grid;gap:12px;margin-top:14px}.card{background:#151515;border:1px solid #2b2b2b;border-radius:14px;padding:12px;display:grid;grid-template-columns:140px minmax(0,1fr);gap:14px}.card.hidden-film{opacity:.7}.cover{aspect-ratio:1.52;background:#222;border-radius:9px;overflow:hidden;display:grid;place-items:center;color:#888;font-size:12px;position:relative}.cover img{width:100%;height:100%;object-fit:cover}.card h3{margin:0 0 3px;font-size:16px;direction:ltr;text-align:right;overflow-wrap:anywhere}
+.badge{color:#ddd;border:1px solid #454545;border-radius:99px;display:inline-block;font-size:11px;padding:2px 8px}.badge.hidden{color:#ff9898;border-color:#733333}.cardtools{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.cardtools button{min-height:38px;font-size:12px;padding:6px 10px}
+details{margin-top:12px}summary{cursor:pointer;color:#ddd;font-size:13px} .checks{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0}.checks label{display:flex;align-items:center;gap:6px;margin:0}
+.status{padding:11px 13px;background:#191919;border:1px solid #343434;border-radius:10px;color:#ddd;margin:13px 0;white-space:pre-wrap;overflow-wrap:anywhere}.status.error{border-color:#703333;color:#ffb1b1}.bar{position:fixed;bottom:0;inset-inline:0;background:#0d0df1;border-top:1px solid #2f2f2f;background:rgba(12,12,12,.98);padding:12px;display:flex;align-items:center;justify-content:center;gap:10px;z-index:2}.bar span{font-size:12px;color:#ddd}.bar button{min-width:120px}
+[hidden]{display:none!important} .help li{margin:6px 0} .filelabel{color:#aaa;font-size:12px} .pending{color:#ffbcb9}
+@media(max-width:520px){header{padding:14px}.nav{gap:9px}.nav a{font-size:12px}.card{grid-template-columns:82px 1fr;gap:9px;padding:10px}.card h3{font-size:15px}.split{grid-template-columns:1fr}.stats{gap:6px}.stat{padding:10px}.stat strong{font-size:21px}.stat span{font-size:11px}.panel{padding:14px}.bar{flex-wrap:wrap}.bar button{min-width:100px}.line button{font-size:13px}.cardtools{gap:4px}}
+</style>
+</head><body>
+<header><div class="brand">GHANEM <span>FILMS</span> / ADMIN</div><nav class="nav"><a href="./" target="_blank" rel="noopener">الموقع ↗</a><a href="https://analytics.google.com/analytics/web/provision/#/a422043782p571808355/realtime/overview" target="_blank" rel="noopener">Analytics ↗</a><button id="logout" hidden>خروج</button></nav></header>
+<main>
+<h1>لوحة التحكم</h1><p class="muted">إدارة البورتفوليو من أي جهاز. لا تحتاج اشتراك ChatGPT.</p>
+<div id="login" class="panel intro">
+<h2>تسجيل الدخول الآمن</h2><p>استخدم مفتاح وصول GitHub محدود الصلاحيات لحسابك وملفات هذا الموقع فقط. المفتاح موجود في ذاكرة الصفحة أثناء الجلسة، ولا يتم تخزينه أو إرساله إلا مباشرة إلى GitHub.</p>
+<ol class="help"><li>افتح <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">إنشاء Fine-grained token في GitHub ↗</a> من حسابك 5moha5med5-lgtm.</li><li>اختار مستودع <b>ghanem-films</b> فقط، وصلاحية <b>Contents: Read and write</b>، ومدة انتهاء مناسبة. لا تضف صلاحيات أخرى.</li><li>انسخ المفتاح إلى الخانة هنا فقط. لا ترسله في الشات أو لأي شخص.</li></ol>
+<form id="login-form"><label for="token">مفتاح GitHub الخاص بك</label><input id="token" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" dir="ltr" placeholder="github_pat_..."><button class="primary" type="submit" style="margin-top:12px">دخول</button></form>
+</div>
+<div id="status" class="status" role="status" aria-live="polite" hidden></div>
+<section id="dashboard" hidden>
+<div class="stats"><div class="stat"><strong id="total">0</strong><span>كل المشاريع</span></div><div class="stat"><strong id="shown">0</strong><span>في الرئيسية</span></div><div class="stat"><strong id="hidden-count">0</strong><span>مخفي تمامًا</span></div></div>
+<div class="panel">
+<h2>المشاريع</h2><p class="muted">غيّر الترتيب، الصور، العناوين والتخصصات. إخفاء الفيلم لا يحذف ملف الفيديو من GitHub.</p>
+<div class="line"><input type="search" id="search" placeholder="بحث عن فيلم..." aria-label="بحث"><select id="filter" aria-label="تصفية"><option value="all">كل المشاريع</option><option value="wedding">Weddings</option><option value="ads">Commercials</option><option value="real">Real Estate</option><option value="fashion">Fashion</option><option value="hidden">مخفي</option></select><button id="add-button">+ فيلم جديد</button></div>
+<div id="add-panel" class="panel" hidden>
+<h2>إضافة فيلم</h2><p class="muted">ارفع MP4 جاهز للويب (حد أقصى 80MB) وصورة JPG أو أضف رابط إنستجرام وصورة. الملفات تُرفع فقط عند النشر.</p>
+<div class="split"><div><label for="new-title">العنوان</label><input id="new-title" type="text" dir="auto"></div><div><label for="new-category">التخصص</label><select id="new-category"></select></div></div>
+<label for="new-id">اسم الملف / ID (حروف إنجليزية وأرقام وشرطة)</label><input id="new-id" dir="ltr" placeholder="example-wedding">
+<div class="split"><div><label for="new-video">فيديو MP4</label><input type="file" accept=".mp4,video/mp4" id="new-video"></div><div><label for="new-cover">صورة JPG</label><input type="file" accept=".jpg,.jpeg,image/jpeg" id="new-cover"></div></div>
+<label for="new-instagram">أو رابط إنستجرام</label><input id="new-instagram" type="url" dir="ltr" placeholder="https://www.instagram.com/reel/…">
+<div class="split"><div><label for="new-duration">مدة الفيلم (مثال 0:35)</label><input id="new-duration" placeholder="0:35" dir="ltr"></div><div class="checks"><label><input type="checkbox" id="new-portrait">فيديو رأسي</label></div></div>
+<div class="line"><button id="add-save" class="primary">إضافة للمسودة</button><button id="add-cancel">إلغاء</button></div>
+</div>
+<div id="cards" class="cards"></div></div>
+<div class="panel"><h2>الإحصائيات</h2><p class="muted">تابع عدد الزيارات ومصادرها والتفاعل مع الأفلام في حسابك الخاص.</p><a href="https://analytics.google.com/analytics/web/provision/#/a422043782p571808355/reports/intelligenthome" target="_blank" rel="noopener">افتح لوحة Google Analytics ↗</a></div>
+</section>
+</main><div id="publish-bar" class="bar" hidden><span id="dirty">لا توجد تغييرات</span><button id="discard">إعادة تحميل</button><button id="publish" class="primary" disabled>نشر التعديلات</button></div>
+<script>
+"use strict";
+const REPO="5moha5med5-lgtm/ghanem-films",OWNER="5moha5med5-lgtm";
+const API="https://api.github.com", root="/repos/"+REPO, BRANCH="main";
+const categories={wedding:"Weddings",ads:"Commercials",real:"Real Estate",fashion:"Fashion",films:"Films"};
+const $=id=>document.getElementById(id), el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
+const block=/const projects = (\[[\s\S]*?\])\.filter\(project => !project\.hidden\);/;
+let token="",baseHead="",baseTree="",source="",projects=[],pending=new Map(),changed=false,busy=false;
+function status(t,error=false){$("status").hidden=!t;$("status").textContent=t;$("status").classList.toggle("error",error)}
+function setBusy(v){busy=v;$("publish").disabled=v||!changed;$("discard").disabled=v;$("logout").disabled=v}
+function setChanged(){changed=true;$("dirty").textContent="تعديلات غير منشورة";$("publish").disabled=busy;stats()}
+async function api(path,method="GET",body){
+ const r=await fetch(API+path,{method,headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json","Content-Type":"application/json","X-GitHub-Api-Version":"2022-11-28"},body:body===undefined?undefined:JSON.stringify(body),cache:"no-store"});
+ if(!r.ok)throw Error(r.status===401?"مفتاح الدخول غير صالح أو انتهت مدته.":r.status===403?"الصلاحية غير كافية أو حد API انتهى.":r.status===409||r.status===422?"حصل تعارض أو رفض GitHub التغيير. أعد تحميل النسخة قبل المحاولة.":"GitHub error "+r.status);
+ return r.status===204?null:r.json();
+}
+function decode(b64){const b=Uint8Array.from(atob(b64.replace(/\s/g,"")),c=>c.charCodeAt(0));return new TextDecoder().decode(b)}
+function toBase64(bytes){let out="";for(let i=0;i<bytes.length;i+=8192)out+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(out)}
+function parse(html){const m=html.match(block);if(!m)throw Error("تعذر قراءة قائمة المشاريع. لم تتغير الملفات.");return JSON.parse(m[1])}
+function renderSource(html,list){const json=JSON.stringify(list,null,2).replace(/</g,"\\u003c");if(!block.test(html))throw Error("لم يتم العثور على القائمة.");return html.replace(block,()=> "const projects = "+json+".filter(project => !project.hidden);")}
+async function load(){
+ const ref=await api(root+"/git/ref/heads/"+BRANCH),head=ref.object.sha;
+ const [c,f]=await Promise.all([api(root+"/git/commits/"+head),api(root+"/contents/index.html?ref="+head)]);
+ const text=decode(f.content);const list=parse(text);
+ if(!Array.isArray(list)||new Set(list.map(p=>p.id)).size!==list.length)throw Error("قائمة مشاريع غير صالحة.");
+ source=text;projects=list;baseHead=head;baseTree=c.tree.sha;pending.clear();changed=false;$("dirty").textContent="لا توجد تغييرات";setBusy(false);render();
+}
+function catSelect(value){const s=el("select");for(const [k,v] of Object.entries(categories)){const o=el("option","",v);o.value=k;o.selected=k===value;s.append(o)}return s}
+function labelled(parent,title,input){const l=el("label","",title);l.append(input);parent.append(l)}
+function inputField(parent,title,value,handler,multiline=false){const field=el(multiline?"textarea":"input");field.dir="auto";field.value=value||"";field.addEventListener("change",()=>{handler(field.value);setChanged()});labelled(parent,title,field);return field}
+function checkbox(parent,label,checked,handler){const l=el("label"),c=el("input");c.type="checkbox";c.checked=!!checked;c.addEventListener("change",()=>{handler(c.checked);setChanged();render()});l.append(c,document.createTextNode(label));parent.append(l)}
+function stats(){$("total").textContent=projects.length;$("shown").textContent=projects.filter(p=>!p.hidden&&!p.categoryOnly).length;$("hidden-count").textContent=projects.filter(p=>p.hidden).length}
+function move(index,delta){const j=index+delta;if(j<0||j>=projects.length)return;[projects[index],projects[j]]=[projects[j],projects[index]];setChanged();render()}
+function coverPath(p){return p.files||p.instagram ? (p.cover&&p.cover.startsWith("media/")?p.cover:""):"media/"+p.id+".jpg"}
+function card(p,index){
+ const a=el("article","card"+(p.hidden?" hidden-film":""));const c=el("div","cover","لا توجد صورة محلية");const path=coverPath(p);
+ if(path){const img=el("img");img.alt="";img.loading="lazy";img.src=pending.has(path)?URL.createObjectURL(pending.get(path)):("./"+path+"?v="+baseHead.slice(0,8));img.addEventListener("load",()=>{if(img.src.startsWith("blob:"))URL.revokeObjectURL(img.src)},{once:true});img.addEventListener("error",()=>{img.remove()},{once:true});c.replaceChildren(img)}
+ const body=el("div");const title=el("h3","",p.title);body.append(title,el("span","badge"+(p.hidden?" hidden":""),p.hidden?"مخفي تمامًا":p.categoryOnly?"داخل التخصص فقط":categories[p.category]||p.category));
+ if(p.files)body.append(document.createTextNode("  "+p.files.length+" films"));
+ const tools=el("div","cardtools");
+ const buttons=[["↑ فوق",()=>move(index,-1),index===0],["↓ تحت",()=>move(index,1),index===projects.length-1], [p.hidden?"إظهار":"إخفاء",()=>{p.hidden=!p.hidden;setChanged();render()},false]];
+ for(const [name,fn,disabled] of buttons){const b=el("button","",name);b.disabled=disabled;b.addEventListener("click",fn);tools.append(b)}body.append(tools);
+ const details=el("details");details.append(el("summary","","تعديل بيانات الفيلم"));
+ const fields=el("div","split");inputField(fields,"العنوان",p.title,v=>{p.title=v.trim()||p.title;title.textContent=p.title});
+ const select=catSelect(p.category);select.addEventListener("change",()=>{p.category=select.value;setChanged();render()});labelled(fields,"التخصص",select);
+ if(!p.files)inputField(fields,"المدة",p.duration,v=>p.duration=v.trim());
+ inputField(fields,"الوصف",p.description,v=>p.description=v,true);details.append(fields);
+ const checks=el("div","checks");checkbox(checks,"في التخصص فقط",p.categoryOnly,v=>p.categoryOnly=v);if(!p.files&&!p.instagram)checkbox(checks,"رأسي",p.portrait,v=>p.portrait=v);details.append(checks);
+ const f=el("input");f.type="file";f.accept=".jpg,.jpeg,image/jpeg";f.addEventListener("change",()=>{const file=f.files[0];if(!file)return;if(!validJpg(file)){status("اختر صورة JPG أقل من 8MB.",true);return}const path=p.files||p.instagram?"media/"+p.id+"-admin.jpg":"media/"+p.id+".jpg";pending.set(path,file);if(p.files||p.instagram)p.cover=path;setChanged();render()});labelled(details,"استبدال الصورة المصغرة (JPG)",f);
+ body.append(details);a.append(c,body);return a;
+}
+function validJpg(f){return f&&/\.jpe?g$/i.test(f.name)&&f.size>0&&f.size<=8*1024*1024}
+function render(){stats();const q=$("search").value.trim().toLowerCase(),filter=$("filter").value;const area=$("cards");area.replaceChildren();projects.forEach((p,i)=>{if(q&&!((p.title+" "+p.id).toLowerCase().includes(q)))return;if(filter==="hidden"?!p.hidden:filter!=="all"&&p.category!==filter)return;area.append(card(p,i))});if(!area.children.length)area.append(el("p","muted","لا توجد مشاريع مطابقة."))}
+$("search").addEventListener("input",render);$("filter").addEventListener("change",render);
+for(const [k,v] of Object.entries(categories)){if(k==="films")continue;const o=el("option","",v);o.value=k;$("new-category").append(o)}
+$("add-button").addEventListener("click",()=>{$("add-panel").hidden=!$("add-panel").hidden});$("add-cancel").addEventListener("click",()=>{$("add-panel").hidden=true});
+$("add-save").addEventListener("click",()=>{
+ try{
+  const title=$("new-title").value.trim(),id=$("new-id").value.trim().toLowerCase(),cat=$("new-category").value,video=$("new-video").files[0],poster=$("new-cover").files[0],insta=$("new-instagram").value.trim(),duration=$("new-duration").value.trim();
+  if(!title||!(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id))||projects.some(p=>p.id===id))throw Error("اكتب عنوانًا وID إنجليزيًا فريدًا.");
+  if(!validJpg(poster))throw Error("اختر صورة JPG أقل من 8MB.");
+  if(Boolean(video)===Boolean(insta))throw Error("اختر فيديو أو رابط إنستجرام فقط.");
+  if(video&&(!/\.mp4$/i.test(video.name)||video.size<=0||video.size>80*1024*1024))throw Error("الفيديو يجب أن يكون MP4 وأقل من 80MB.");
+  if(insta){const u=new URL(insta);if(u.protocol!=="https:"||!["instagram.com","www.instagram.com"].includes(u.hostname)||!/^\/(p|reel)\//.test(u.pathname))throw Error("اكتب رابط منشور أو Reel إنستجرام صحيح.");}
+  if(video&&!/^\d+:[0-5]\d$/.test(duration))throw Error("أدخل مدة الفيديو بصيغة 0:35.");
+  const p={id,category:cat,title,portrait:$("new-portrait").checked};
+  if(insta){p.instagram=insta;p.cover="media/"+id+".jpg"}else{p.duration=duration;pending.set("media/"+id+".mp4",video)}
+  pending.set("media/"+id+".jpg",poster);projects.unshift(p);setChanged();$("add-panel").hidden=true;for(const id of ["new-title","new-id","new-duration","new-instagram","new-video","new-cover"])$(id).value="";render();status("تمت إضافة الفيلم للمسودة. انشر عند الانتهاء.");
+ }catch(e){status(e.message,true)}
+});
+$("login-form").addEventListener("submit",async event=>{
+ event.preventDefault();if(busy)return;
+ const key=$("token").value.trim();if(!key.startsWith("github_pat_")){status("استخدم Fine-grained token يبدأ بـ github_pat_.",true);return}
+ token=key;$("token").value="";setBusy(true);status("جارٍ التأكد من الحساب والصلاحية...");
+ try{const user=await api("/user");if(String(user.login).toLowerCase()!==OWNER.toLowerCase())throw Error("المفتاح ليس لحساب مالك الموقع.");await api(root);await load();$("login").hidden=true;$("dashboard").hidden=false;$("publish-bar").hidden=false;$("logout").hidden=false;status("تم تسجيل الدخول. يمكنك تعديل الموقع.");}
+ catch(e){token="";status(e.message,true)}finally{setBusy(false)}
+});
+$("discard").addEventListener("click",async()=>{if(changed&&!confirm("تجاهل التغييرات غير المنشورة؟"))return;setBusy(true);try{await load();status("أحدث نسخة جاهزة.")}catch(e){status(e.message,true)}finally{setBusy(false)}});
+$("logout").addEventListener("click",()=>{if(changed&&!confirm("تسجيل الخروج وتجاهل التغييرات غير المنشورة؟"))return;token="";projects=[];pending.clear();source="";baseHead="";baseTree="";changed=false;$("dashboard").hidden=true;$("publish-bar").hidden=true;$("logout").hidden=true;$("login").hidden=false;$("cards").replaceChildren();status("تم تسجيل الخروج.")});
+async function blob(bytes){return(await api(root+"/git/blobs","POST",{content:toBase64(bytes),encoding:"base64"})).sha}
+$("publish").addEventListener("click",async()=>{
+ if(busy||!changed||!token)return;if(!confirm("نشر التعديلات الآن على الموقع العام؟"))return;setBusy(true);status("جارٍ تجهيز الملفات...");
+ try{
+  const r=await api(root+"/git/ref/heads/"+BRANCH);if(r.object.sha!==baseHead)throw Error("الموقع اتعدل من مكان آخر. احفظ ملاحظاتك وأعد التحميل قبل النشر.");
+  const html=renderSource(source,projects);
+  if(JSON.stringify(parse(html))!==JSON.stringify(projects))throw Error("تعذر التحقق من بيانات المشاريع.");
+  const paths=[{path:"index.html",mode:"100644",type:"blob",sha:await blob(new TextEncoder().encode(html))}];
+  for(const [path,file] of pending){status("جارٍ رفع "+path+"...");paths.push({path,mode:"100644",type:"blob",sha:await blob(new Uint8Array(await file.arrayBuffer()))})}
+  status("جارٍ نشر التحديث...");
+  const tree=await api(root+"/git/trees","POST",{base_tree:baseTree,tree:paths});
+  const commit=await api(root+"/git/commits","POST",{message:"Update portfolio from Ghanem Films admin",tree:tree.sha,parents:[baseHead]});
+  await api(root+"/git/refs/heads/"+BRANCH,"PATCH",{sha:commit.sha,force:false});
+  await load();status("تم حفظ التعديلات على GitHub. النشر العام يبدأ تلقائيًا وقد يحتاج دقائق.");
+ }catch(e){status(e.message,true)}finally{setBusy(false)}
+});
+window.addEventListener("beforeunload",e=>{if(changed){e.preventDefault();e.returnValue=""}});
+</script>
+</body></html>
