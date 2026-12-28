@@ -247,6 +247,7 @@ const projects = [
   },
   {
     "id": "meza-dec",
+    "hidden": true,
     "category": "real",
     "title": "Blue Beach | On Location",
     "duration": "0:33",
@@ -519,7 +520,7 @@ const projects = [
     "position": "39%",
     "description": "An outdoor real estate presentation delivered directly to camera."
   }
-];
+].filter(project => !project.hidden);
 const contact = { phone: "01097553574", whatsapp: "01097553574", instagram: "ghanemfilms" };
 const categories = {real:"Real Estate",fashion:"Fashion",wedding:"Weddings",ads:"Commercials"};
 const get = (selector) => document.querySelector(selector);
