@@ -58,7 +58,7 @@ h2{font-size:clamp(45px,6.1vw,92px);line-height:.92;letter-spacing:-.073em;margi
 .filter:active,.filter[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:var(--white)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 14px}
 .card{padding:0;background:var(--black);border:0;border-bottom:1px solid var(--line);text-align:left;min-width:0}
-.thumb{display:block;position:relative;aspect-ratio:1.52;background:#130606;overflow:hidden}
+.thumb{display:block;position:relative;aspect-ratio:1.52;background:#130606;overflow:hidden;border-radius:14px;isolation:isolate}
 .thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% var(--position,50%);transition:transform .35s ease}
 .thumb::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#0007,transparent 39%)}
 .card:hover .thumb img{transform:scale(1.045)}
@@ -67,9 +67,9 @@ h2{font-size:clamp(45px,6.1vw,92px);line-height:.92;letter-spacing:-.073em;margi
 .duration{position:absolute;bottom:10px;right:10px;z-index:1;display:grid;place-items:center;min-height:24px;padding:3px 8px;border:1px solid #fff4;border-radius:999px;color:var(--white);background:#101010dd;font:12px/1 Consolas,monospace}
 @media(hover:hover){.card:hover .play{background:var(--red);border-color:var(--red)}}
 .card:active .play,.card:focus-visible .play{background:var(--red);border-color:var(--red)}
-.card-meta{display:grid;gap:2px;padding:11px 0 14px}
-.category{font-size:12px;letter-spacing:.045em}
-.card-title{font-size:clamp(19px,2vw,28px);font-weight:700;line-height:1.08;letter-spacing:-.035em}
+.card-meta{display:grid;gap:4px;padding:13px 2px 15px;font-family:Inter,"Segoe UI",system-ui,sans-serif}
+.category{font-size:11px;letter-spacing:.065em;font-weight:500;color:#bcbcbc}
+.card-title{font-family:Inter,"Segoe UI",system-ui,sans-serif;font-size:clamp(18px,1.8vw,25px);font-weight:650;line-height:1.2;letter-spacing:-.025em}
 .about-copy{max-width:55ch;font-size:clamp(16px,1.45vw,20px);line-height:1.64}
 .about-copy p{margin:0 0 15px}
 .about-copy p:last-child{margin-bottom:0}
