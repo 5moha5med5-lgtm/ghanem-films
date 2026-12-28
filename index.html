@@ -83,7 +83,7 @@ h2{font-size:clamp(45px,6.1vw,92px);line-height:.92;letter-spacing:-.073em;margi
 .contact-link svg{display:block;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 .contact-title{font-size:clamp(32px,4.3vw,60px);letter-spacing:-.055em;line-height:1.02}
 .contact-title span{color:var(--red)}
-.contact-statement{max-width:26ch;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;font-size:clamp(30px,5.1vw,66px);letter-spacing:-.035em;line-height:1.12;margin:0 0 clamp(28px,5vw,65px);color:var(--white)}
+.contact-statement{max-width:none;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;font-size:clamp(20px,4vw,48px);letter-spacing:-.025em;line-height:1.2;margin:0 0 clamp(24px,4vw,55px);color:var(--white)}
 .footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;min-height:68px;gap:18px;font-size:13px}
 dialog{width:min(780px,calc(100% - 28px));max-height:calc(100% - 28px);padding:clamp(14px,3vw,24px);background:var(--black);color:var(--white);border:1px solid var(--red)}
 dialog::backdrop{background:#000d}
@@ -169,6 +169,18 @@ dialog#film::backdrop{background:#000c;backdrop-filter:blur(5px)}
 .film-choices a{color:#fff}
 .dialog-copy{font-size:14px;line-height:1.5;color:#c7c7c7;margin:15px 0 0}
 @media(max-width:620px){dialog#film{width:calc(100% - 16px);max-height:calc(100dvh - 16px);padding:12px;border-radius:20px}.dialog-head{margin-bottom:12px}.film-switcher{margin-bottom:10px}.film-stage,.video-wrap,.film-external{border-radius:12px}.film-choices{flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px;scrollbar-width:thin}.film-choices button,.film-choices a{white-space:nowrap;flex:none;margin-inline-start:0}.video-wrap.portrait{height:min(53dvh,640px)}}
+
+/* Keep both hero CTAs in one design family. SVG icons remain visible on all devices. */
+.hero-actions .hero-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 15px;border-radius:999px;font-family:Inter,"Segoe UI",system-ui,sans-serif;font-size:12px;font-weight:700;line-height:1.15;white-space:nowrap;transition:background .18s,color .18s,border-color .18s}
+.hero-action-label{display:block;white-space:nowrap}
+.hero-action-icon{display:block;flex:none;width:18px;height:18px;color:inherit}
+.hero-actions .action{background:var(--red);border-color:var(--red);color:#fff}
+.hero-actions .action:hover,.hero-actions .action:focus-visible{background:#fff;border-color:#fff;color:#151515}
+.hero-actions .featured-action{background:#fff;border-color:#fff;color:#151515}
+.hero-actions .featured-action .hero-play-icon{color:var(--red);width:19px;height:19px}
+.hero-actions .featured-action:hover,.hero-actions .featured-action:focus-visible{background:var(--red);border-color:var(--red);color:#fff}
+.hero-actions .featured-action:hover .hero-play-icon,.hero-actions .featured-action:focus-visible .hero-play-icon{color:#fff}
+@media(max-width:620px){.hero-actions{flex-wrap:nowrap;gap:8px}.hero-actions .hero-action{flex:1 1 auto;min-width:0;padding:8px clamp(6px,2vw,12px);gap:5px;font-size:clamp(10px,3vw,12px);min-height:44px}.hero-action-icon,.hero-actions .featured-action .hero-play-icon{width:16px;height:16px}.contact-statement{font-size:clamp(11px,3.3vw,18px);white-space:nowrap;letter-spacing:-.03em}}
 </style>
 </head>
 <body id="top">
@@ -200,8 +212,8 @@ dialog#film::backdrop{background:#000c;backdrop-filter:blur(5px)}
         <p>Our work goes beyond capturing what happens. It's about capturing how it feels.</p>
         </div>
         <div class="hero-actions">
-          <a class="action" href="#work">Explore Work <span aria-hidden="true">↓</span></a>
-          <button class="featured-action" type="button" id="featured"><span aria-hidden="true">▶</span> Watch Featured Film</button>
+          <a class="action hero-action" href="#work"><span class="hero-action-label">Explore Work</span><svg class="hero-action-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <button class="featured-action hero-action" type="button" id="featured"><svg class="hero-action-icon hero-play-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><span class="hero-action-label">Watch Featured Film</span></button>
         </div>
       </div>
     </div>
@@ -220,7 +232,7 @@ dialog#film::backdrop{background:#000c;backdrop-filter:blur(5px)}
   </section>
 
   <section class="contact" id="contact" aria-labelledby="contact-title" hidden>
-    <div class="shell"><p class="contact-statement">Whatever your story,<br>we're here to tell it.</p></div>
+    <div class="shell"><p class="contact-statement">Whatever your story, we're here to tell it.</p></div>
     <div class="shell contact-layout">
       <h2 class="contact-title" id="contact-title">Let's <span>Create.</span></h2>
       <div class="contact-methods" id="contact-methods"></div>
