@@ -478,13 +478,6 @@ const projects = [
     "cover": "media/dawakom-1.jpg"
   },
   {
-    "id": "instagram-C2h5GJRIeGE",
-    "category": "wedding",
-    "title": "A & M",
-    "instagram": "https://www.instagram.com/reel/C2h5GJRIeGE/",
-    "cover": "https://scontent-hbe1-2.cdninstagram.com/v/t51.71878-15/501887774_685250607862047_4456380169061965479_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=BNIO8Z6GtnMQ7kNvwH8O8ll&_nc_oc=AdpxVOx95uaJSt2v2lkd2oRM0H8nmYLVltDGnLgUGz3eyLDNWHrwfzssB7ke_V_cPNs&_nc_zt=23&_nc_ht=scontent-hbe1-2.cdninstagram.com&_nc_gid=zyG-TCCqPnIYHopApxGKTA&_nc_ss=7b789&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQZI7Zgs_9Gqz6zm-c0vezQD1FDHabxGiD6Qja1c7UAQtA&oe=6B37139E"
-  },
-  {
     "id": "instagram-C3S1pyvIGr7",
     "category": "wedding",
     "title": "Ereny | Bridal Film",
@@ -633,7 +626,9 @@ const projects = [
         "duration": "1:06",
         "portrait": true
       }
-    ]
+    ],
+    "instagram": "https://www.instagram.com/reel/C2h5GJRIeGE/",
+    "countLabel": "3 films"
   },
   {
     "id": "mn-wedding-intro",
@@ -890,7 +885,7 @@ function renderProjects(filter) {
       } else {
         card.querySelector(".collection-thumb strong").textContent = project.title;
       }
-      card.querySelector(".duration").textContent = project.files.length + (project.instagram ? " stories" : " films");
+      card.querySelector(".duration").textContent = project.countLabel || project.files.length + (project.instagram ? " stories" : " films");
       card.addEventListener("click", () => openFilm(project));
     } else {
       card.type = "button";
