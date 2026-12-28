@@ -204,6 +204,16 @@ dialog#film::backdrop{background:#000c;backdrop-filter:blur(5px)}
   .filter{font-size:clamp(9px,2.85vw,12px);padding-inline:clamp(4px,1.75vw,10px);min-height:44px}
   .filter[data-filter="all"]{min-width:76px}
 }
+
+/* Optional, privacy-conscious audience measurement. */
+.analytics-notice{position:fixed;z-index:20;bottom:12px;left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 24px));padding:15px;border:1px solid #ffffff35;border-radius:16px;background:#171717;color:#fff;box-shadow:0 6px 28px #0009;font:13px/1.5 Inter,"Segoe UI",sans-serif;text-align:left}
+.analytics-notice p{margin:0 0 10px}
+.analytics-actions{display:flex;gap:8px}
+.analytics-actions button{flex:1;border:1px solid #fff5;border-radius:999px;min-height:40px;padding:6px 12px;background:#222;color:#fff;font-weight:600}
+.analytics-actions button:first-child{background:white;color:#111;border-color:white}
+.analytics-settings{background:none;border:0;color:#aaa;font:inherit;padding:7px 0;text-decoration:underline;text-underline-offset:3px}
+.analytics-notice a{color:#ddd;text-decoration:underline}
+@media(max-width:360px){.analytics-notice{padding:11px;font-size:12px}}
 </style>
 </head>
 <body id="top">
@@ -265,6 +275,7 @@ dialog#film::backdrop{background:#000c;backdrop-filter:blur(5px)}
 <footer class="shell footer">
   <a class="brand" href="#top" aria-label="Ghanem Films home"><svg class="brand-svg" viewBox="180 350 1176 328" aria-hidden="true" focusable="false"><g fill="#FFFFFF"><path d="M379 404 C358 384 333 373 304 373 C246 373 199 416 199 470 C199 524 241 566 300 566 C355 566 398 530 398 477 V454 H305 V490 H353 C350 513 329 528 300 528 C268 528 245 504 245 470 C245 437 270 411 304 411 C323 411 340 418 354 431 Z"/><path d="M420 375 H463 V445 H541 V375 H584 V562 H541 V486 H463 V562 H420 Z"/><path fill-rule="evenodd" d="M681 375 H706 L790 562 H745 L731 526 H653 L638 562 H593 Z M665 451 H721 L693 500 Z"/><path d="M802 375 H834 L918 489 V375 H960 V562 H924 L844 457 V562 H802 Z"/><path d="M983 375 H1112 V414 H1026 V448 H1103 V486 H1026 V522 H1113 V562 H983 Z"/><path d="M1137 375 H1165 L1238 469 L1310 375 H1338 V562 H1296 V464 L1238 540 L1179 464 V562 H1137 Z"/></g><g fill="#ED2224"><path d="M505 597 H548 V609 H518 V622 H544 V634 H518 V655 H505 Z"/><path d="M628 597 H642 V655 H628 Z"/><path d="M725 597 H739 V643 H766 V655 H725 Z"/><path d="M843 597 H854 L875 626 L896 597 H907 V655 H894 V621 L875 646 L856 621 V655 H843 Z"/><path d="M1030 605 C1025 600 1016 595 1007 595 C994 595 986 602 986 613 C986 624 994 628 1006 632 C1014 634 1018 636 1018 640 C1018 644 1014 646 1008 646 C1001 646 994 643 989 638 L982 648 C989 654 999 657 1008 657 C1022 657 1032 650 1032 638 C1032 628 1024 623 1013 620 C1004 617 1000 616 1000 612 C1000 608 1003 606 1008 606 C1014 606 1020 609 1024 613 Z"/></g></svg></a>
   <a href="#top">Back to Top <span aria-hidden="true">↑</span></a>
+<button type="button" class="analytics-settings" id="analytics-settings">Privacy settings</button>
 </footer>
 <dialog id="film" aria-labelledby="film-title">
   <div class="dialog-head">
@@ -285,8 +296,46 @@ dialog#film::backdrop{background:#000c;backdrop-filter:blur(5px)}
   <div class="film-choices" id="film-choices" role="group" aria-label="Videos in this project" hidden></div>
   <p class="dialog-copy" id="film-description"></p>
 </dialog>
+<aside id="analytics-notice" class="analytics-notice" aria-label="Analytics preferences" hidden>
+  <p>We use optional Google Analytics to understand visits and improve our portfolio. No advertising tracking. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google privacy policy</a>.</p>
+  <div class="analytics-actions"><button type="button" id="analytics-allow">Allow analytics</button><button type="button" id="analytics-decline">Decline</button></div>
+</aside>
 <script>
 "use strict";
+
+const gaID = "G-DYMEWWLVMG";
+const gaKey = "ghanem-analytics-choice-v1";
+let gaActive = false, gaLoaded = false;
+function gaRead(){try{return localStorage.getItem(gaKey)}catch{return null}}
+function gaSave(choice){try{localStorage.setItem(gaKey,choice)}catch{}}
+function gaEvent(name, params = {}){if(gaActive && typeof window.gtag === "function") window.gtag("event",name,params)}
+function gaEnable(){
+  gaActive=true;
+  window["ga-disable-"+gaID]=false;
+  if(gaLoaded){window.gtag("consent","update",{analytics_storage:"granted",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});return}
+  gaLoaded=true;
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=function(){window.dataLayer.push(arguments)};
+  window.gtag("consent","default",{analytics_storage:"granted",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
+  window.gtag("js",new Date());
+  let referrer="";try{if(document.referrer)referrer=new URL(document.referrer).origin}catch{}
+  window.gtag("config",gaID,{allow_google_signals:false,allow_ad_personalization_signals:false,send_page_view:true,page_location:location.origin+location.pathname,page_referrer:referrer});
+  const tag=document.createElement("script");tag.async=true;tag.src="https://www.googletagmanager.com/gtag/js?id="+gaID;document.head.append(tag);
+}
+function gaDisable(){
+  gaActive=false;window["ga-disable-"+gaID]=true;
+  if(gaLoaded)window.gtag("consent","update",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
+  for(const piece of document.cookie.split(";")){
+    const key=piece.split("=")[0].trim();
+    if(/^_ga(?:_|$)/.test(key))for(const path of ["/","/ghanem-films/"])document.cookie=key+"=; Max-Age=0; path="+path+"; SameSite=Lax";
+  }
+}
+const gaNotice=document.getElementById("analytics-notice");
+document.getElementById("analytics-allow").addEventListener("click",()=>{gaSave("allow");gaNotice.hidden=true;gaEnable()});
+document.getElementById("analytics-decline").addEventListener("click",()=>{gaSave("decline");gaNotice.hidden=true;gaDisable()});
+document.getElementById("analytics-settings").addEventListener("click",()=>{gaNotice.hidden=!gaNotice.hidden;if(!gaNotice.hidden)document.getElementById("analytics-allow").focus()});
+if(gaRead()==="allow")gaEnable();else if(gaRead()==="decline")gaDisable();else gaNotice.hidden=false;
+
 const projects = [
   {
     "id": "cracks-dec",
@@ -828,6 +877,8 @@ function showFilm(play) {
   player.classList.toggle("portrait",Boolean(clip.portrait));
   const id = clip.videoId || project.id;
   const video = document.createElement("video");
+  video.addEventListener("play",()=>gaEvent("video_start",{project_id:project.id,clip_id:id}),{once:true});
+  video.addEventListener("ended",()=>gaEvent("video_complete",{project_id:project.id,clip_id:id}));
   video.setAttribute("aria-label",clip.title);
   video.controls = true;
   video.muted = Boolean(clip.silent);
@@ -850,6 +901,7 @@ function animateSwitch(direction) {
 
 function showProject(play, direction = 0) {
   const project = projectQueue[projectIndex];
+  gaEvent("project_open",{project_id:project.id,category:project.category});
   clipIndex = 0;
   get("#film-category").textContent = categories[project.category];
   get("#film-title").textContent = project.title;
@@ -958,6 +1010,7 @@ function renderProjects(filter) {
       : videoThumb;
     card.innerHTML = thumbnail + '<span class="card-meta"><span class="category"></span><span class="card-title"></span></span>';
     if (linked) {
+      card.addEventListener("click",()=>gaEvent("project_external",{project_id:project.id,category:project.category}));
       card.href = project.instagram;
       card.target = "_blank";
       card.rel = "noopener noreferrer";
@@ -1000,6 +1053,7 @@ function renderProjects(filter) {
 }
 filters.forEach((item) => item.addEventListener("click", () => {
   filters.forEach((button) => button.setAttribute("aria-pressed",String(button === item)));
+  gaEvent("portfolio_filter",{category:item.dataset.filter});
   renderProjects(item.dataset.filter);
 }));
 const handset = '<path d="M7.1 3.5H5.5A2 2 0 0 0 3.6 6a17.6 17.6 0 0 0 14.3 14.4 2 2 0 0 0 2.5-1.9V17a1.5 1.5 0 0 0-1.1-1.5l-3.1-.8a1.5 1.5 0 0 0-1.5.4l-1.2 1.2a13.1 13.1 0 0 1-5.8-5.8l1.2-1.2a1.5 1.5 0 0 0 .4-1.5l-.8-3.1a1.5 1.5 0 0 0-1.4-1.2Z"/>';
@@ -1011,6 +1065,7 @@ const contactIcons = {
 function makeContact(label, href, icon, external = false) {
   const link = document.createElement("a");
   link.className = "contact-link";
+  link.addEventListener("click",()=>gaEvent("contact_click",{method:icon}));
   link.href = href;
   link.setAttribute("aria-label",label);
   if (external) {
