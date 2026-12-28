@@ -45,8 +45,10 @@ h1 span{color:var(--red)}
 .action{display:inline-flex;align-items:center;justify-content:center;gap:17px;padding:11px 15px;background:var(--deep-red);border:1px solid var(--deep-red);font-weight:700;font-size:14px;min-height:46px}
 .action:hover{background:var(--white);color:var(--black);border-color:var(--white)}
 .action span[aria-hidden]{font-size:18px;line-height:1}
-.featured-action{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:8px 13px;border:1px solid var(--line);background:var(--black);font-size:13px;font-weight:700}
-.featured-action:hover{background:var(--white);color:var(--black)}
+.featured-action{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:10px 17px;border:1px solid #fff;background:#fff;color:#000;border-radius:999px;font-size:13px;font-weight:700;line-height:1.2;transition:background .18s,color .18s,border-color .18s}
+.featured-action:hover,.featured-action:focus-visible{background:var(--red);border-color:var(--red);color:var(--white)}
+.featured-action span[aria-hidden]{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-size:11px;line-height:1;flex:none}
+.featured-action:hover span[aria-hidden],.featured-action:focus-visible span[aria-hidden]{background:#fff;color:var(--red)}
 .work{padding-block:clamp(57px,6.4vw,100px)}
 .work-head{margin-bottom:22px}
 h2{font-size:clamp(45px,6.1vw,92px);line-height:.92;letter-spacing:-.073em;margin-bottom:0;font-weight:900}
@@ -190,7 +192,6 @@ dialog::backdrop{background:#000d}
         <button class="filter" type="button" data-filter="ads" aria-pressed="false">Commercials</button>
         <button class="filter" type="button" data-filter="real" aria-pressed="false">Real Estate</button>
         <button class="filter" type="button" data-filter="fashion" aria-pressed="false">Fashion</button>
-        <button class="filter" type="button" data-filter="films" aria-pressed="false">Films</button>
       </div>
     </div>
     <div id="projects" class="grid"></div>
@@ -288,68 +289,48 @@ const projects = [
         "portrait": false,
         "silent": true
       }
-    ]
-  },
-  {
-    "id": "a-and-m",
-    "category": "wedding",
-    "title": "A & M",
-    "cover": "media/a-and-m/promo.jpg",
-    "files": [
-      {
-        "title": "Promo",
-        "videoId": "a-and-m/promo",
-        "duration": "3:08",
-        "portrait": false
-      },
-      {
-        "title": "Reel 01",
-        "videoId": "a-and-m/reel-01",
-        "duration": "0:13",
-        "portrait": true
-      },
-      {
-        "title": "Reel 02",
-        "videoId": "a-and-m/reel-02",
-        "duration": "1:06",
-        "portrait": true
-      }
-    ]
+    ],
+    "categoryOnly": true
   },
   {
     "id": "mahmoud-mariam",
     "category": "wedding",
     "title": "Mahmoud & Mariam",
     "duration": "4:07",
-    "portrait": false
+    "portrait": false,
+    "categoryOnly": true
   },
   {
     "id": "beshoy-ereny",
     "category": "wedding",
     "title": "Beshoy & Ereny",
     "duration": "0:26",
-    "portrait": true
+    "portrait": true,
+    "categoryOnly": true
   },
   {
     "id": "peacock",
-    "category": "fashion",
+    "category": "ads",
     "title": "الطاوس",
     "duration": "0:40",
-    "portrait": false
+    "portrait": false,
+    "categoryOnly": true
   },
   {
     "id": "horses-reel",
-    "category": "films",
+    "category": "ads",
     "title": "خيل",
     "duration": "0:26",
-    "portrait": true
+    "portrait": true,
+    "categoryOnly": true
   },
   {
     "id": "fakhr-masr",
-    "category": "films",
+    "category": "ads",
     "title": "فخر مصر",
     "duration": "0:53",
-    "portrait": true
+    "portrait": true,
+    "categoryOnly": true
   },
   {
     "id": "cracks-dec",
@@ -629,6 +610,32 @@ const projects = [
     "description": "An outdoor real estate presentation delivered directly to camera."
   },
   {
+    "id": "a-and-m",
+    "category": "wedding",
+    "title": "A & M",
+    "cover": "media/a-and-m/promo.jpg",
+    "files": [
+      {
+        "title": "Promo",
+        "videoId": "a-and-m/promo",
+        "duration": "3:08",
+        "portrait": false
+      },
+      {
+        "title": "Reel 01",
+        "videoId": "a-and-m/reel-01",
+        "duration": "0:13",
+        "portrait": true
+      },
+      {
+        "title": "Reel 02",
+        "videoId": "a-and-m/reel-02",
+        "duration": "1:06",
+        "portrait": true
+      }
+    ]
+  },
+  {
     "id": "mn-wedding-intro",
     "category": "wedding",
     "title": "M&N | Wedding Intro",
@@ -796,7 +803,7 @@ function showProject(play, direction = 0) {
 }
 
 function openFilm(project, filter = activeFilter) {
-  projectQueue = projects.filter(item => filter === "all" || item.category === filter);
+  projectQueue = projects.filter(item => filter === "all" ? !item.categoryOnly : item.category === filter);
   projectIndex = projectQueue.indexOf(project);
   if (projectIndex < 0) return;
   showProject(false);
@@ -853,7 +860,7 @@ function renderProjects(filter) {
   motion?.disconnect();
   grid.replaceChildren();
   projects.forEach((project) => {
-    if (filter !== "all" && project.category !== filter) return;
+    if (filter === "all" ? project.categoryOnly : project.category !== filter) return;
     const linked = Boolean(project.instagram && !project.files);
     const card = document.createElement(linked ? "a" : "button");
     card.className = "card";
